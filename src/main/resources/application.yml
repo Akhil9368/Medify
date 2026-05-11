@@ -1,0 +1,25 @@
+jwt:
+  secret: my-super-secret-key-12345678901234567890
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/avyakt_db
+    username: avyakt_user
+    password: AyavktDBPassword@123
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope:
+              - email
+              - profile
+            redirect-uri: "{baseUrl}/login/oauth2/code/google"
