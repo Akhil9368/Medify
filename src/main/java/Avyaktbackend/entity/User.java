@@ -1,6 +1,5 @@
 package Avyaktbackend.entity;
 import jakarta.persistence.*;
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "users")
@@ -26,16 +25,6 @@ public class User {
         this.password = password;
         this.role = role;
     }
-
-//    // ✅ Lifecycle hooks
-//    @PrePersist
-//    public void onCreate() {
-//        this.createdAt = LocalDateTime.now();
-//    }
-//    @PreUpdate
-//    public void onUpdate() {
-//        this.updatedAt = LocalDateTime.now();
-//    }
 
     public int getId() {
         return id;
@@ -77,21 +66,4 @@ public class User {
         this.role = role;
     }
 
-//    public LocalDateTime getCreatedAt() {
-//        return createdAt;
-//    }
-//
-//    public LocalDateTime setCreatedAt(LocalDateTime createdAt) {
-//        this.createdAt = createdAt;
-//        return createdAt;
-//    }
-//
-//    public LocalDateTime getUpdatedAt() {
-//        return updatedAt;
-//    }
-//
-//    public LocalDateTime setUpdatedAt(LocalDateTime updatedAt) {
-//        this.updatedAt = updatedAt;
-//        return updatedAt;
-//    }
 }

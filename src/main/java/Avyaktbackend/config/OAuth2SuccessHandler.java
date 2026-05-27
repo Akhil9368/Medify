@@ -37,9 +37,9 @@ public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
         User user = userService.saveOrUpdateUser(email, name);
         String token = jwtService.generateToken(user);
         if (user.getPassword() == null) {
-            response.sendRedirect("http://localhost:5175/set-password?token=" + token);
+            response.sendRedirect("http://localhost:5177/set-password?token=" + token);
         } else {
-        	response.sendRedirect("http://localhost:5175/oauth-success?token=" + token);
+        	response.sendRedirect("http://localhost:5177/oauth-success?token=" + token);
         }
     }
 }

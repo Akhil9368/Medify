@@ -1,5 +1,6 @@
 package Avyaktbackend.Controller;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -7,23 +8,28 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import Avyaktbackend.Dao.UserRepository;
+import Avyaktbackend.Dao.UserStreakRepository;
 import Avyaktbackend.Dto.PreferenceRequest;
 import Avyaktbackend.Dto.RegisterRequest;
 import Avyaktbackend.Dto.SetPasswordRequest;
 import Avyaktbackend.Service.JwtService;
 import Avyaktbackend.Service.UserPreferenceService;
 import Avyaktbackend.Service.UserService;
+import Avyaktbackend.Service.UserStreakService;
 import Avyaktbackend.entity.Role;
 import Avyaktbackend.entity.User;
+import Avyaktbackend.entity.UserStreak;
 
 @RestController
 @RequestMapping("/user")
-public class OAuth {
+public class UserController {
 
 	@Autowired
 	private UserService userService;
@@ -39,6 +45,12 @@ public class OAuth {
 	 
 	 @Autowired
 	 private UserPreferenceService service;
+	 
+	 @Autowired
+	 private UserStreakRepository userStreakRepository;
+	 
+	 @Autowired
+	 private UserStreakService userStreakService;
 	
 	@PostMapping("/setPassword")
 	public ResponseEntity<?> savePassword(@RequestBody SetPasswordRequest request) {
@@ -90,5 +102,27 @@ public class OAuth {
 	        service.savePreferences(userId, request);
 	        return ResponseEntity.ok("Preferences saved");
 	    }
-	}
+	
+
+   @GetMapping("/streak")
+   public ResponseEntity<?> getUserStreak(@RequestHeader("Authorization") String token) {
+       try {
+    	   return ResponseEntity.ok(userStreakService.getUserStreak(token));
+       } catch (Exception e) {
+           return ResponseEntity.status(500).body("Error fetching streak");
+       }
+   }
+   
+   @PostMapping("/complete-session")
+   public ResponseEntity<?> completeSession(@RequestHeader("Authorization") String token) {
+       try {
+           return ResponseEntity.ok(userStreakService.completeSession(token));
+
+       } catch (Exception e) {
+           return ResponseEntity.status(500).body(e.getMessage());
+       }
+   }
+}
+
+
 	

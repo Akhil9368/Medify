@@ -51,7 +51,7 @@ public class SecurityConfig {
         http
             .cors(cors -> cors.configurationSource(request -> {
                 var corsConfig = new org.springframework.web.cors.CorsConfiguration();
-                corsConfig.setAllowedOrigins(List.of("http://localhost:5175"));
+                corsConfig.setAllowedOrigins(List.of("http://localhost:5177"));
                 corsConfig.setAllowedMethods(List.of("*"));
                 corsConfig.setAllowedHeaders(List.of("*"));
                 corsConfig.setAllowCredentials(true);
@@ -65,6 +65,7 @@ public class SecurityConfig {
                     "/oauth2/**",
                     "/login/**",
                     "/user/**",
+                    "/audio/**",
                     "/v3/api-docs/**",
                     "/swagger-ui/**",
                     "/swagger-ui.html",
